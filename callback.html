@@ -1,6 +1,21 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorização concluída</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.55}code{word-break:break-all;background:#f3f0e8;padding:4px 6px;border-radius:6px}</style></head><body>
-<h1>Autorização recebida</h1><p>Copie o código abaixo e cole no terminal onde o script de login está aguardando. Não compartilhe este código.</p>
-<p><code id="c">(nenhum código na URL)</code></p>
-<script>var p=new URLSearchParams(location.search);document.getElementById('c').textContent=p.get('code')||p.get('error_description')||'(nenhum código na URL)';</script>
-</body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorização — Falei Tudo De Uma Vez</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.55;color:#1b1b22}code{word-break:break-all;background:#f3f0e8;padding:4px 6px;border-radius:6px;display:block;margin:8px 0}.ok{color:#1e7a46}.erro{color:#b3261e}</style></head><body>
+<h1 id="t">Resposta do TikTok</h1>
+<p id="s"></p><code id="c" hidden></code>
+<p id="i"></p>
+<p><a href="index.html">Início</a> · <a href="conectar.html">Conectar de novo</a></p>
+<script>
+var p = new URLSearchParams(location.search), code = p.get('code'), err = p.get('error');
+var t = document.getElementById('t'), s = document.getElementById('s'), c = document.getElementById('c'), i = document.getElementById('i');
+if (code) {
+  t.textContent = 'Conta autorizada'; t.className = 'ok';
+  s.textContent = 'Permissões concedidas: ' + (p.get('scopes') || 'user.info.basic, video.upload') + '.';
+  c.hidden = false; c.textContent = code;
+  var salvo = null; try { salvo = sessionStorage.getItem('tt_state'); } catch (e) {}
+  i.textContent = (salvo && p.get('state') === salvo ? 'Verificação de segurança (state) confere. ' : '') +
+    'Copie o código acima e cole na ferramenta do criador, que o troca pelo acesso à conta. Não compartilhe este código. / Copy the code above into the creator\'s tool. Do not share it.';
+} else if (err) {
+  t.textContent = 'Autorização não concluída'; t.className = 'erro';
+  s.textContent = (p.get('error_description') || err);
+} else { s.textContent = 'Nenhum código na URL. Use o botão em "Conectar".'; }
+</script></body></html>

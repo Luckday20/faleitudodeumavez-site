@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectar TikTok — Falei Tudo De Uma Vez</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.55;color:#1b1b22}button{font-size:1.1rem;padding:.8rem 1.4rem;border:0;border-radius:10px;background:#fe2c55;color:#fff;font-weight:700;cursor:pointer}button:disabled{background:#aaa;cursor:not-allowed}.box{background:#f6f2e8;border-radius:12px;padding:12px 16px;margin:16px 0}a{color:#6c4bb5}</style></head><body>
+<h1>Conectar a conta do TikTok</h1>
+<p>Esta página é usada <strong>uma única vez pelo criador</strong> do canal <strong>@faleitudodeumavez</strong> para autorizar a ferramenta a enviar os vídeos dele, como rascunho, para a própria conta. <br><em>This page is used once by the creator of @faleitudodeumavez to authorize the tool to upload their own videos to their own account as drafts.</em></p>
+<div class="box"><strong>Permissões solicitadas / Requested permissions</strong>
+<ul><li><code>user.info.basic</code> (Login Kit): identificar a conta autorizada pelo criador.</li>
+<li><code>video.upload</code> (Content Posting API): enviar o vídeo pronto para os <strong>rascunhos</strong> da própria conta. Nada é publicado automaticamente: o criador revisa e publica no app do TikTok.</li></ul></div>
+<p><button id="conectar">Conectar com o TikTok</button></p>
+<p id="msg"></p>
+<p><a href="index.html">Início</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p>
+<script src="config.js"></script>
+<script>
+var key = window.TIKTOK_CLIENT_KEY, btn = document.getElementById('conectar'), msg = document.getElementById('msg');
+if (!key) { btn.disabled = true; msg.textContent = 'Configuração pendente: o app do TikTok ainda não foi configurado nesta página.'; }
+btn.onclick = function () {
+  var state = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+  try { sessionStorage.setItem('tt_state', state); } catch (e) {}
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
+    client_key: key, scope: 'user.info.basic,video.upload', response_type: 'code',
+    redirect_uri: 'https://luckday20.github.io/faleitudodeumavez-site/callback.html', state: state });
+};
+</script></body></html>
